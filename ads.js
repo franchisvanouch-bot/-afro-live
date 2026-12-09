@@ -30,6 +30,13 @@
   document.head.appendChild(script);
  }
  function renderFeed(posts,renderPost){
+  state.viewability.forEach(item=>{if(item.timer)clearTimeout(item.timer);});
+  if(state.observer){state.observer.disconnect();state.observer=null;}
+  if(state.slots.length&&window.googletag?.cmd){
+   const oldSlots=state.slots.slice();state.slots=[];
+   window.googletag.cmd.push(()=>window.googletag.destroySlots(oldSlots));
+  }
+  state.viewability.clear();
   if(!canServe)return posts.map(renderPost).join("");
   const every=Math.max(1,Math.min(20,Number(config.insertEvery)||5));
   const out=[];
@@ -76,7 +83,7 @@
   window.googletag.cmd.push(()=>{
    const pubads=window.googletag.pubads();
    if(!state.eventsBound){
-    pubads.addEventListener("impressionViewable",event=>{
+    pubads.addEventListener("slotRenderEnded",event=>{\n     if(event.isEmpty){const id=event.slot.getSlotElementId();document.getElementById(id)?.closest(".af-ad-item")?.remove();state.viewability.delete(id);}\n    });\n    pubads.addEventListener("impressionViewable",event=>{
      const id=event.slot.getSlotElementId(),item=state.viewability.get(id);
      if(item){item.viewable=true;startEligibility(id);}
     });
