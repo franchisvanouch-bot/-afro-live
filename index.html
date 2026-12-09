@@ -1790,6 +1790,7 @@ body.booting>header{visibility:hidden}
  <div class="sv-caption" id="svCaption" hidden></div>
 </div>
 
+<script src="/ads.js?v=20261209-1"></script>
 <script>
 const SUPABASE_URL="https://imhlbguhcafbxjszmjag.supabase.co";
 const SUPABASE_KEY="sb_publishable_FGSth0t3t-gbyqNeV4Nj-g_69kDOar7";
@@ -2792,7 +2793,8 @@ async function loadHomeFeed(){
  (repostRows||[]).forEach(row=>repostCounts[row.post_id]=(repostCounts[row.post_id]||0)+1);
  const mine=new Set((repostMine||[]).map(r=>r.post_id));
  feedData.forEach(p=>{p.comment_count=commentCounts[p.id]||0;p.repost_count=repostCounts[p.id]||0;p.reposted=mine.has(p.id)});
- box.innerHTML=feedData.map(vitemHTML).join("");
+ box.innerHTML=window.AFRO_ADS?window.AFRO_ADS.renderFeed(feedData,vitemHTML):feedData.map(vitemHTML).join("");
+ window.AFRO_ADS?.mount(box);
  box.scrollTop=hadFeed?previousScroll:0;
  observeHomeVideos();
 }
