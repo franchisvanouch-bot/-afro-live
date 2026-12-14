@@ -4555,7 +4555,7 @@ async function startCreatorLive(){
   liveRoom=room;currentLiveSessionId=sessionId;liveMode="creator";
   room.on(LivekitClient.RoomEvent.Disconnected,()=>{if(liveMode==="creator")$("creatorLiveStatus").textContent="Connexion au direct interrompue."});
   room.on(LivekitClient.RoomEvent.ParticipantConnected,updateLiveParticipantCount);
-   room.on(LivekitClient.RoomEvent.ParticipantConnected,()=>{const st=$("creatorLiveStage");setLiveLayout(st,st.dataset.liveLayout||"auto",st.dataset.liveFeatured||"",room)});
+   // Un spectateur qui rejoint ne doit pas déclencher une renégociation de disposition vidéo. La disposition est diffusée uniquement lors d’un choix explicite du créateur.
   room.on(LivekitClient.RoomEvent.ParticipantDisconnected,updateLiveParticipantCount);
   room.on(LivekitClient.RoomEvent.TrackSubscribed,(track,publication,participant)=>attachLiveTrack(track,$("creatorLiveStage"),null,participant,currentUser.id));
   room.on(LivekitClient.RoomEvent.TrackUnsubscribed,track=>track.detach().forEach(el=>el.remove()));
